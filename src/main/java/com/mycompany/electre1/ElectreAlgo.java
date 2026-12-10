@@ -41,7 +41,7 @@ public class ElectreAlgo {
         for (int i=0; i<weights.length; i++){
             sum += weights[i];
         }
-        if (sum > 0) {
+        if (sum > 0){
             double[] normWeights = new double[weights.length];
             for (int i=0; i<weights.length; i++){
                 normWeights[i] = weights[i] / sum;
@@ -50,5 +50,32 @@ public class ElectreAlgo {
         }else {
             System.out.println("invalid weights");
         }
+
+        // normalise the matrix
+        double[][] normMatrix = new double[actions.length][criteria.length];
+        for (int i=0; i<actions.length; i++){
+            for (int j=0; j<criteria.length; j++){
+                double min = matrix[0][j];
+                double max = matrix[0][j];
+                for (int k=0; k<actions.length; k++){
+                    if (matrix[k][j] > max){
+                        max = matrix[k][j];
+                    }
+                    if (matrix[k][j] < min){
+                        min = matrix[k][j];
+                    }
+                }
+                if (min == max) {
+                    normMatrix[i][j] = 0.0;
+                }else {
+                    if (isMax[j]){
+                        normMatrix[i][j] = ((matrix[i][j] - min) / (max - min));
+                    }else {
+                        normMatrix[i][j] = ((max - matrix[i][j]) / (max - min));
+                    }
+                }
+            }
+        }
+        this.normMatrix = normMatrix;
     }
 }
