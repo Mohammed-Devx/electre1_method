@@ -94,5 +94,50 @@ public class ElectreAlgo {
             }
         }
         this.concordance = concordance;
-    }
+
+        
+        //calculate delta
+        double delta = 0.0;
+        for (int i=0; i<criteria.length; i++){
+            double min = normMatrix[0][i];
+            double max = normMatrix[0][i];
+            double diff = 0.0;
+            for (int j=0; j<actions.length; j++){
+                if (normMatrix[j][i] > max){
+                    max = normMatrix[j][i];
+                }
+                if (normMatrix[j][i] < min){
+                    min = normMatrix[j][i];
+                }
+            }
+            diff = max - min;
+            if (diff > delta){
+                delta = diff;
+            }
+        }
+
+        //discordance matrix
+        double maxDiff = 0.0;
+        double[][] discordance = new double[actions.length][actions.length];
+        if (delta > 0){
+            for (int i=0; i<actions.length; i++){
+                for(int j=0; j<actions.length; j++){
+                    if (i != j){
+                        maxDiff = 0.0;
+                        for (int k=0; k<criteria.length; k++){
+                            double diff = 0.0;
+                            if (normMatrix[j][k] > normMatrix[i][k]){
+                                diff = normMatrix[j][k] - normMatrix[i][k];
+                            }
+                            if (diff > maxDiff){
+                                maxDiff = diff;
+                            }
+                        }
+                        discordance[i][j] = maxDiff / delta;
+                    }
+                }
+            }
+        }
+        this.discordance = discordance;
+    } 
 }
