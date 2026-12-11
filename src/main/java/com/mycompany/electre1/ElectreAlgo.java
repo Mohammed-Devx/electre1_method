@@ -156,5 +156,61 @@ public class ElectreAlgo {
             }
         }
         this.surclassement = surclassement;
-    } 
+
+        // the kernel
+        boolean[] inKernel = new boolean[actions.length];
+        boolean[] eliminated = new boolean[actions.length];
+        boolean hasRemaining = true;
+        while (hasRemaining) {
+            for (int i = 0; i < actions.length; i++) {
+                if (eliminated[i] == false) {
+                    boolean beaten = false;
+                    for (int j = 0; j < actions.length; j++) {
+                        if (eliminated[j] == false && surclassement[j][i] == true) {
+                            beaten = true;
+                            break;
+                        }
+                    }
+                    if (beaten == false) {
+                        inKernel[i] = true;
+                        eliminated[i] = true;
+                    }
+                }
+            }
+            for (int i = 0; i < actions.length; i++) {
+                if (inKernel[i] == false) {
+                    continue;
+                }
+                for (int j = 0; j < actions.length; j++) {
+                    if (surclassement[i][j] == true && eliminated[j] == false) {
+                        eliminated[j] = true;
+                    }
+                }
+            }
+            hasRemaining = false;
+            for (int i = 0; i < actions.length; i++) {
+                if (eliminated[i] == false) {
+                    hasRemaining = true;
+                    break;
+                }
+            }
+        }
+
+        int count = 0;
+        for (int i = 0; i < actions.length; i++) {
+            if (inKernel[i] == true) {
+                count++;
+            }
+        }
+
+        int[] kernel = new int[count];
+        int idx = 0;
+        for (int i = 0; i < actions.length; i++) {
+            if (inKernel[i] == true) {
+                kernel[idx] = i;
+                idx++;
+            }
+        }
+        this.kernel = kernel;
+    }
 }
