@@ -6,33 +6,33 @@ public class ElectreAlgo {
     boolean[] isMax;
     double[] weights;
     double[][] matrix;
-    double muC;
-    double muD;
+    double uC;
+    double uD;
 
     double[] normWeights;
     double[][] normMatrix;
 
     double[][] concordance;
     double[][] discordance;
-    boolean[][] outranks;
+    boolean[][] surclassement;
     int[] kernel;
 
-    public ElectreAlgo(String[] actions, String[] criteria, boolean[] isMax, double[] weights, double[][] matrix, double muC, double muD) {
+    public ElectreAlgo(String[] actions, String[] criteria, boolean[] isMax, double[] weights, double[][] matrix, double uC, double uD) {
         this.actions = actions;
         this.criteria = criteria;
         this.isMax = isMax;
         this.weights = weights;
         this.matrix = matrix;
-        this.muC = muC;
-        this.muD = muD;
+        this.uC = uC;
+        this.uD = uD;
     }
 
     public void solve() {
         String[] actions = this.actions;
         String[] criteria = this.criteria;
         boolean[] isMax = this.isMax;
-        double muC = this.muC;
-        double muD = this.muD;
+        double uC = this.uC;
+        double uD = this.uD;
         double[] weights = this.weights;
         double[][] matrix = this.matrix;
 
@@ -139,5 +139,22 @@ public class ElectreAlgo {
             }
         }
         this.discordance = discordance;
+
+        //surclassement(outranks)
+        boolean[][] surclassement = new boolean[actions.length][actions.length];
+        for (int i=0; i<actions.length; i++){
+            for (int j=0; j<actions.length; j++){
+                if (i == j){
+                    surclassement[i][j] = false;
+                }else {
+                    if (concordance[i][j] >= uC && discordance[i][j] <= uD){
+                        surclassement[i][j] = true;
+                    }else {
+                        surclassement[i][j] = false;
+                    }
+                }
+            }
+        }
+        this.surclassement = surclassement;
     } 
 }
