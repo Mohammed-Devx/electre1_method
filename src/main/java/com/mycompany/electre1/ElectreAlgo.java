@@ -77,5 +77,22 @@ public class ElectreAlgo {
             }
         }
         this.normMatrix = normMatrix;
+
+        //concordance matrix
+        double[][] concordance = new double[actions.length][actions.length];
+        for (int i=0; i<actions.length; i++){
+            for (int j=0; j<actions.length; j++){
+                if (i != j) {
+                    sum = 0.0;
+                    for (int k=0; k<criteria.length; k++){
+                        if (normMatrix[i][k] >= normMatrix[j][k]){
+                            sum += normWeights[k];
+                        }
+                    }
+                    concordance[i][j] = sum;
+                }
+            }
+        }
+        this.concordance = concordance;
     }
 }
